@@ -1,0 +1,67 @@
+:root {
+    --bg-color: #000;
+    --wall-color: #2121ff;
+    --pacman-color: #ffff00;
+    --text-pink: #ffb8ae;
+}
+
+body {
+    background-color: var(--bg-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-family: 'Press Start 2P', cursive;
+    color: white;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(28, 20px);
+    grid-template-rows: repeat(28, 20px);
+    width: 560px;
+    height: 560px;
+    background-color: black;
+    border: 4px solid var(--wall-color);
+}
+
+.grid div { width: 20px; height: 20px; }
+
+/* Map Tiles */
+.wall { background-color: var(--wall-color); border: 1px solid #000; }
+.ghost-lair { background-color: #111; border: 1px dashed #444; }
+.pac-dot { background: radial-gradient(var(--text-pink) 20%, transparent 25%); }
+.power-pellet { 
+    background: radial-gradient(var(--text-pink) 40%, transparent 45%); 
+    animation: blink 0.5s infinite; 
+}
+
+/* Pac-Man Mouth Animation */
+.pac-man {
+    background-color: var(--pacman-color);
+    border-radius: 50%;
+    clip-path: polygon(100% 15%, 100% 85%, 50% 50%, 100% 15%, 100% 0%, 0% 0%, 0% 100%, 100% 100%);
+    animation: eat 0.2s infinite;
+    z-index: 5;
+}
+
+.to-left { transform: rotate(180deg); }
+.to-up { transform: rotate(270deg); }
+.to-down { transform: rotate(90deg); }
+.to-right { transform: rotate(0deg); }
+
+@keyframes eat {
+    0%, 100% { clip-path: polygon(100% 0%, 100% 100%, 50% 50%, 100% 0%, 100% 0%, 0% 0%, 0% 100%, 100% 100%); }
+    50% { clip-path: polygon(100% 35%, 100% 65%, 50% 50%, 100% 35%, 100% 0%, 0% 0%, 0% 100%, 100% 100%); }
+}
+
+/* Ghosts */
+.ghost { background-size: contain; background-repeat: no-repeat; z-index: 4; }
+.blinky { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M10 2a8 8 0 0 0-8 8v8l2-2 2 2 2-2 2 2 2-2 2 2 2-2 2 2v-8a8 8 0 0 0-8-8z" fill="red"/><circle cx="7" cy="8" r="2" fill="white"/><circle cx="13" cy="8" r="2" fill="white"/></svg>'); }
+.pinky { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M10 2a8 8 0 0 0-8 8v8l2-2 2 2 2-2 2 2 2-2 2 2 2-2 2 2v-8a8 8 0 0 0-8-8z" fill="pink"/><circle cx="7" cy="8" r="2" fill="white"/><circle cx="13" cy="8" r="2" fill="white"/></svg>'); }
+.inky { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M10 2a8 8 0 0 0-8 8v8l2-2 2 2 2-2 2 2 2-2 2 2 2-2 2 2v-8a8 8 0 0 0-8-8z" fill="cyan"/><circle cx="7" cy="8" r="2" fill="white"/><circle cx="13" cy="8" r="2" fill="white"/></svg>'); }
+.clyde { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M10 2a8 8 0 0 0-8 8v8l2-2 2 2 2-2 2 2 2-2 2 2 2-2 2 2v-8a8 8 0 0 0-8-8z" fill="orange"/><circle cx="7" cy="8" r="2" fill="white"/><circle cx="13" cy="8" r="2" fill="white"/></svg>'); }
+.scared-ghost { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M10 2a8 8 0 0 0-8 8v8l2-2 2 2 2-2 2 2 2-2 2 2 2-2 2 2v-8a8 8 0 0 0-8-8z" fill="blue"/></svg>'); }
+
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
